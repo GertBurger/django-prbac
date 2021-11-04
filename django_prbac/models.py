@@ -46,7 +46,7 @@ class Role(ValidatingModel, models.Model):
     # ---------------
 
     slug = models.CharField(
-        max_length=256,
+        max_length=255,
         help_text='The formal slug for this role, which should be unique',
         unique=True,
     )
@@ -212,6 +212,12 @@ class Grant(ValidatingModel, models.Model):
         help_text='Assignment from parameters (strings) to values (any JSON-compatible value)',
         blank=True,
         default=dict,
+
+        # CHECKSEC MODIFICATION
+        # Change back to defaults so that outputted JSON is consistent
+        # with the output of the json module.
+        dump_kwargs={},
+
     )
 
     class Meta:
